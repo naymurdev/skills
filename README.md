@@ -16,7 +16,7 @@ For Claude Code, target the agent directly with `-a claude-code`. For Codex, use
 
 In Claude Code, invoke `/linear`. In Codex, invoke `$linear`. You can also refer to the skill by name in a request.
 
-> Use the Linear design skill to build a dark, compact dashboard for our incident tracker. Keep our current navigation and use lime for the main action.
+> Use the Linear design skill to build a dark, compact dashboard for our incident tracker. Keep our current navigation and show working shortcuts on frequently used buttons.
 
 > Use the Linear design skill to review our landing page. Check the feature layout, pill buttons, and small-screen typography.
 
