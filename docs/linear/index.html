@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../site.js" defer></script>
+    <title>Linear Taste — Agent Skills</title>
+    <meta
+      name="description"
+      content="Install Linear Taste and try an interactive UI with working keyboard shortcuts, issue menus and design tokens."
+    />
+  </head>
+  <body>
+    <main class="detail">
+      <a class="back" href="../"><i data-icon="left"></i>All skills</a>
+      <header class="rule">
+        <h1>Linear Taste</h1>
+        <p>
+          A design skill for building compact, keyboard-first interfaces
+          inspired by Linear.
+        </p>
+        <div class="install">
+          <code
+            >npx skills add naymurdev/skills <span>--skill linear</span></code
+          >
+          <button
+            id="copy"
+            aria-label="Copy install command"
+            title="Copy install command"
+          >
+            <span data-icon="copy"></span>
+          </button>
+        </div>
+        <div class="notice" role="status"></div>
+        <p class="usage">
+          Use <code>$linear</code> in Codex or <code>/linear</code> in Claude
+          Code.
+        </p>
+      </header>
+      <section class="rule">
+        <div class="intro">
+          <h2>Component playground</h2>
+          <button id="reset"><i data-icon="reset"></i>Reset</button>
+        </div>
+        <p>
+          Try creating an issue, changing its status, or filtering the list.
+        </p>
+        <div class="board"></div>
+        <p class="hint">
+          Click a row to edit it. Changes stay in this preview.
+        </p>
+      </section>
+      <section class="rule">
+        <h2>Keyboard shortcuts</h2>
+        <dl>
+          <dt>New issue</dt>
+          <dd><kbd>C</kbd></dd>
+          <dt>Search issues</dt>
+          <dd><kbd>/</kbd></dd>
+          <dt>Move between issues</dt>
+          <dd><kbd>↑</kbd> <kbd>↓</kbd></dd>
+          <dt>Open selected issue</dt>
+          <dd><kbd>Enter</kbd></dd>
+          <dt>Save issue</dt>
+          <dd><kbd class="mod">Ctrl</kbd> <kbd>Enter</kbd></dd>
+          <dt>Close or clear search</dt>
+          <dd><kbd>Esc</kbd></dd>
+        </dl>
+      </section>
+      <section>
+        <h2>Color palette</h2>
+        <p>Click a swatch to copy its hex value.</p>
+        <div class="swatches"></div>
+      </section>
+      <footer class="rule">
+        <a href="../">All skills</a
+        ><a
+          href="https://github.com/naymurdev/skills/blob/main/skills/linear/SKILL.md"
+          >View SKILL.md ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
