@@ -2,6 +2,7 @@ const $ = (selector) => document.querySelector(selector);
 const interactive = Boolean($(".detail"));
 const mod = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl";
 const paths = {
+  copied: "M1 12l5 5 10-11 M9 13l4 4L23 6",
   git: "M9 19c-5 1.5-5-2.5-7-3m13 6v-4a3.4 3.4 0 0 0-1-2.6c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.3 5 5 5 0 0 0 19.1 1.6S18 1.2 15.5 3a13 13 0 0 0-7 0C6 1.2 4.9 1.6 4.9 1.6A5 5 0 0 0 4.7 5a5.4 5.4 0 0 0-1.5 3.4c0 5.4 3.5 6.6 6.8 7A3.4 3.4 0 0 0 9 18v4",
   left: "m15 5-7 7 7 7",
   arrow: "M4 12h16m-7-7 7 7-7 7",
@@ -22,15 +23,24 @@ function notify(message) {
   $(".notice").textContent = message;
   timer = setTimeout(() => ($(".notice").textContent = ""), 2100);
 }
-async function copy(value) {
+async function copy(value, button) {
   try {
     await navigator.clipboard.writeText(value);
+    if (button) {
+      clearTimeout(button.restoreTimer);
+      button.innerHTML = icon("copied");
+      button.classList.add("copied");
+      button.restoreTimer = setTimeout(() => {
+        button.innerHTML = icon("copy");
+        button.classList.remove("copied");
+      }, 2000);
+    }
     notify("Copied to clipboard");
   } catch {
     window.prompt("Copy this text", value);
   }
 }
-$("#copy").onclick = () => copy($(".install code").textContent);
+$("#copy").onclick = () => copy($(".install code").textContent, $("#copy"));
 
 const states = ["Todo", "In progress", "Done"];
 const seed = [
@@ -233,10 +243,20 @@ if (interactive) {
   for (const [name, color] of Object.entries({
     Canvas: "#08090a",
     Panel: "#0f1011",
+    Raised: "#161718",
+    Border: "#23252a",
     Divider: "#323334",
+    Field: "#383b3f",
+    Muted: "#62666d",
+    Secondary: "#8a8f98",
+    Neutral: "#d0d6e0",
+    Detail: "#e5e5e6",
+    Text: "#f7f8f8",
+    White: "#ffffff",
     Indigo: "#5e6ad2",
     Focus: "#a5afff",
-    Text: "#f7f8f8",
+    Success: "#55bd84",
+    Error: "#ff8585",
   })) {
     const button = document.createElement("button");
     button.innerHTML = `<i style="--color:${color}"></i>${name}<code>${color}</code>`;

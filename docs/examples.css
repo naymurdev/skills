@@ -1,0 +1,211 @@
+button.copied {
+  color: #14774c;
+}
+nav,
+.switches,
+.snippet,
+.setting,
+.ramp,
+.sample > div,
+.typeDemo > div {
+  display: flex;
+  align-items: center;
+}
+nav,
+.switches {
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+nav a,
+.switches button {
+  background: #f5f5f5;
+  color: #444;
+  font-size: 13px;
+  font-weight: 510;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+nav a:hover,
+.switches button:hover {
+  background: #e9e9e9;
+}
+.switches button[aria-pressed="true"] {
+  background: #161718;
+  color: white;
+}
+section,
+h2 {
+  scroll-margin-top: 20px;
+}
+.stage,
+.typeDemo,
+.motionDemo {
+  margin-top: 18px;
+  background: #08090a;
+  border-radius: 12px;
+  overflow: hidden;
+  color: #f7f8f8;
+}
+.stage {
+  display: grid;
+  place-items: center;
+  padding: 40px 18px;
+}
+.art {
+  width: min(100%, 410px);
+  position: relative;
+}
+.blur:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(var(--radius));
+  mask-image: radial-gradient(ellipse, transparent 24%, black 80%);
+  pointer-events: none;
+}
+.sample {
+  background: #0f1011;
+  border: 1px solid #323334;
+  border-radius: 10px;
+  font-size: 14px;
+  overflow: hidden;
+}
+.sample > div,
+.typeDemo > div {
+  gap: 10px;
+  padding: 12px 16px;
+}
+.sample > div + div,
+.typeDemo > div + div {
+  border-top: 1px solid #323334;
+}
+.sampleHead {
+  background: #161718;
+  font-weight: 590;
+}
+.sampleHead span,
+.typeDemo span {
+  margin-left: auto;
+  font-size: 13px;
+  color: #a5afff;
+}
+.setting {
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+.setting[hidden] {
+  display: none;
+}
+.setting input {
+  min-width: 0;
+  flex: 1;
+  accent-color: #5e6ad2;
+  cursor: pointer;
+}
+.setting output {
+  width: 44px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.snippet {
+  gap: 12px;
+  margin-top: 16px;
+  padding: 10px 10px 10px 16px;
+  background: #fafafa;
+  border: 1px solid #e5e5e5;
+  border-radius: 9px;
+}
+.snippet button {
+  flex: none;
+  padding: 8px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  margin-left: auto;
+}
+.snippet code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+#mix .snippet:before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  border: 1px solid #0002;
+  background: var(--sample);
+  flex: none;
+}
+.ramp {
+  margin: 20px 0;
+}
+.ramp button {
+  flex: 1;
+  height: 70px;
+  border: 1px solid #0001;
+}
+.ramp button:first-child {
+  border-radius: 7px 0 0 7px;
+}
+.ramp button:last-child {
+  border-radius: 0 7px 7px 0;
+}
+.ramp button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px white;
+  outline: 1px solid #111;
+  z-index: 1;
+}
+.motionDemo {
+  padding: 24px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  position: relative;
+}
+.motionDemo button,
+#choices {
+  width: 184px;
+}
+#choices {
+  background: #161718;
+  border: 1px solid #323334;
+  border-radius: 8px;
+  overflow: hidden;
+}
+#choices[inert] {
+  opacity: 0;
+}
+#choices button {
+  padding: 7px 12px;
+  font-size: 14px;
+}
+#choices button:is(:hover, :focus-visible) {
+  background: #303136;
+  outline-offset: -2px;
+}
+#timing {
+  color: #a5afff;
+  font-size: 13px;
+}
+.swatches {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 16px;
+}
+@media (max-width: 450px) {
+  .swatches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sample > div {
+    padding: 12px;
+    font-size: 13px;
+  }
+  .stage {
+    padding: 26px 12px;
+  }
+  .typeDemo > div {
+    flex-wrap: wrap;
+  }
+}

@@ -4,8 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../examples.css" />
     <script src="../site.js" defer></script>
-    <title>Linear Taste — Agent Skills</title>
+    <title>Linear Taste — UI Scheme for Agents</title>
+    <script src="../examples.js" defer></script>
     <meta
       name="description"
       content="Install Linear Taste and try an interactive UI with working keyboard shortcuts, issue menus and design tokens."
@@ -13,7 +15,9 @@
   </head>
   <body>
     <main class="detail">
-      <a class="back" href="../"><i data-icon="left"></i>All skills</a>
+      <a class="back" href="../"
+        ><i data-icon="left"></i>UI Scheme for Agents</a
+      >
       <header class="rule">
         <h1>Linear Taste</h1>
         <p>
@@ -37,10 +41,16 @@
           Use <code>$linear</code> in Codex or <code>/linear</code> in Claude
           Code.
         </p>
+        <nav aria-label="Explore Linear Taste">
+          <a href="#play">Playground</a><a href="#keys">Shortcuts</a>
+          <a href="#showcase">Effects</a><a href="#mix">Shade mixer</a>
+          <a href="#type">Typography</a><a href="#motion">Motion</a>
+          <a href="#palette">Palette</a>
+        </nav>
       </header>
       <section class="rule">
         <div class="intro">
-          <h2>Component playground</h2>
+          <h2 id="play">Component playground</h2>
           <button id="reset"><i data-icon="reset"></i>Reset</button>
         </div>
         <p>
@@ -52,7 +62,7 @@
         </p>
       </section>
       <section class="rule">
-        <h2>Keyboard shortcuts</h2>
+        <h2 id="keys">Keyboard shortcuts</h2>
         <dl>
           <dt>New issue</dt>
           <dd><kbd>C</kbd></dd>
@@ -68,7 +78,109 @@
           <dd><kbd>Esc</kbd></dd>
         </dl>
       </section>
-      <section>
+      <section class="rule" id="showcase">
+        <h2>Showcase effects</h2>
+        <p>
+          Compare treatments on a decorative preview. Keep live controls sharp
+          and flat.
+        </p>
+        <div class="switches" aria-label="Preview effect" role="group">
+          <button data-mode="flat">Flat</button
+          ><button data-mode="fade">Radial fade</button>
+          <button data-mode="tilt">Perspective</button
+          ><button data-mode="blur">Radial blur</button>
+        </div>
+        <div class="stage" aria-hidden="true">
+          <div class="art">
+            <div class="sample">
+              <div class="sampleHead">Release checklist <span>2 / 4</span></div>
+              <div><i class="status s2">✓</i>Review navigation icons</div>
+              <div><i class="status s2">✓</i>Check color contrast</div>
+              <div><i class="status s1"></i>Polish focus states</div>
+              <div><i class="status"></i>Publish release notes</div>
+            </div>
+          </div>
+        </div>
+        <p id="explain" class="hint" aria-live="polite"></p>
+        <label class="setting" id="strength"
+          ><span></span><input type="range" id="amount" /><output
+            for="amount"
+          ></output
+        ></label>
+        <div class="snippet"></div>
+      </section>
+      <section class="rule" id="mix">
+        <h2>Color shade mixer</h2>
+        <p>
+          Mix indigo into the canvas, or lighten it with white. Pick a step to
+          inspect its color.
+        </p>
+        <div class="switches" role="group" aria-label="Mix base">
+          <button data-base="#08090a">Canvas</button
+          ><button data-base="#ffffff">White</button>
+        </div>
+        <div class="ramp"></div>
+        <label class="setting"
+          >Indigo<input id="ratio" type="range" value="30" /><output
+            for="ratio"
+          ></output
+        ></label>
+        <div class="snippet"></div>
+      </section>
+      <section class="rule" id="type">
+        <h2>Typography and spacing</h2>
+        <p>
+          Compare a compact app row with a roomier layout using the same 4px
+          spacing scale.
+        </p>
+        <div class="typeDemo">
+          <div>Design review <span>Today</span></div>
+          <div>Product updates <span>Friday</span></div>
+        </div>
+        <label class="setting"
+          >Inter weight<input
+            id="weight"
+            type="range"
+            min="300"
+            max="700"
+            value="510"
+            step="10" /><output for="weight"></output
+        ></label>
+        <label class="setting"
+          >Padding<input
+            id="padding"
+            type="range"
+            min="4"
+            max="24"
+            value="12"
+            step="4" /><output for="padding"></output
+        ></label>
+        <div class="snippet"></div>
+      </section>
+      <section class="rule" id="motion">
+        <h2>Motion</h2>
+        <p>
+          Click to fade the menu in and out. Use Enter or Space on the same
+          button for an instant response.
+        </p>
+        <div class="motionDemo">
+          <button
+            class="secondary"
+            aria-expanded="false"
+            aria-controls="choices"
+            id="pick"
+          >
+            Status · Todo ⌄
+          </button>
+          <div id="choices" inert>
+            <button>Todo</button><button>In progress</button
+            ><button>Done</button>
+          </div>
+          <output id="timing"></output>
+        </div>
+        <div class="snippet"></div>
+      </section>
+      <section id="palette">
         <h2>Color palette</h2>
         <p>Click a swatch to copy its hex value.</p>
         <div class="swatches"></div>
