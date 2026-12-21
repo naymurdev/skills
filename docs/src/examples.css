@@ -4,7 +4,6 @@ button.copied {
 nav,
 .switches,
 .snippet,
-.setting,
 .ramp,
 .sample > div,
 .typeDemo > div {
@@ -56,27 +55,8 @@ h2 {
   font-size: 13px;
   color: #a5afff;
 }
-.setting {
-  gap: 12px;
+.rule > .grid-slider {
   margin-top: 18px;
-  font-size: 14px;
-}
-.setting[hidden] {
-  display: none;
-}
-.setting input {
-  min-width: 0;
-  flex: 1;
-  accent-color: #5e6ad2;
-  cursor: pointer;
-}
-.setting input:disabled {
-  cursor: default;
-}
-.setting output {
-  width: 44px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
 }
 .snippet {
   gap: 12px;

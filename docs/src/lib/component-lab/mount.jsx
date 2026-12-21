@@ -5,6 +5,7 @@ import { actions, blocks } from "./controls.jsx";
 import { display, navigation, overlays, ToastStack } from "./patterns.jsx";
 import { effects } from "./effects.jsx";
 import { LabPortalContainer } from "./portal.jsx";
+import sliderStyles from "../slider.css?inline";
 import themeStyles from "./theme.css?inline";
 import labStyles from "./lab.css?inline";
 import effectStyles from "./effects.css?inline";
@@ -48,7 +49,7 @@ function ComponentGallery() {
 
 export function mountPreviews(container, onEffectChange) {
   const styles = new CSSStyleSheet();
-  styles.replaceSync([themeStyles, labStyles, effectStyles].join("\n"));
+  styles.replaceSync([themeStyles, labStyles, effectStyles, sliderStyles].join("\n"));
   const mounts = Array.from(container.querySelectorAll("[data-lab-preview]"), (host) => {
     const shadow = host.attachShadow({ mode: "open" });
     shadow.adoptedStyleSheets = [styles];
@@ -71,7 +72,7 @@ export function mountPreviews(container, onEffectChange) {
                 renderDemo={(Demo) => (
                   <>
                     <Demo onEffectChange={(settings) => onEffectChange(name, settings)} />
-                    <slot name="effect-control" />
+                    <slot name="effect-settings" />
                   </>
                 )}
               />

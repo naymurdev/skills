@@ -116,7 +116,7 @@
         <h2 id={id + "-title"}>{title}</h2>
         <lab-preview data-lab-preview={demo}>
           {#if effectCode[demo]}
-            <div class="demo-control" slot="effect-control">
+            <div class="demo-settings" slot="effect-settings">
               {#if demo === "radial-fade"}
                 {#if radial.layout === "edge"}
                   <Slider
@@ -125,7 +125,6 @@
                     min={6}
                     max={85}
                     unit="%"
-                    variant="grid"
                     bind:value={edgeArea}
                     disabled={!radial.active}
                   />
@@ -135,7 +134,6 @@
                     label="Solid area"
                     max={52}
                     unit="%"
-                    variant="grid"
                     bind:value={() => solidArea, (value) => (radialArea = value)}
                     disabled={!radial.active}
                   />
@@ -146,7 +144,6 @@
                   label="X rotation"
                   max={35}
                   unit="°"
-                  variant="grid"
                   bind:value={tiltAngle}
                   disabled={!tilt.tilted}
                 />
@@ -155,19 +152,14 @@
                   id="blend-width"
                   label="Blend width"
                   unit="%"
-                  variant="grid"
                   bind:value={blendWidth}
                   disabled={!blend.active}
                 />
               {/if}
+              <Code text={effectCode[demo]} />
             </div>
           {/if}
         </lab-preview>
-        {#if effectCode[demo]}
-          <div class="demo-code">
-            <Code text={effectCode[demo]} />
-          </div>
-        {/if}
       </section>
     {/each}
   {/if}
@@ -189,18 +181,56 @@
   }
 
   h2,
-  p,
-  .demo-code {
+  p {
     max-width: 680px;
     margin-inline: auto;
   }
 
-  .demo-control {
-    width: min(100%, 420px);
+  .demo-settings {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: 16px 24px;
     margin-top: 16px;
   }
 
-  [data-lab-preview]:not([data-mounted]) > .demo-control {
+  .demo-settings :global(.snippet) {
+    align-items: start;
+    min-width: 0;
+    margin: 0;
+    background: var(--canvas);
+    border-color: var(--line);
+    color: var(--light);
+  }
+
+  .demo-settings :global(.snippet code) {
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .demo-settings :global(.snippet button) {
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: var(--raised);
+    border-color: var(--divider);
+  }
+
+  .demo-settings :global(.snippet button:hover) {
+    background: var(--hover);
+  }
+
+  .demo-settings :global(.snippet button:focus-visible) {
+    outline-color: var(--light);
+  }
+
+  .demo-settings :global(.snippet button.copied) {
+    color: var(--success);
+  }
+
+  [data-lab-preview]:not([data-mounted]) > .demo-settings {
     display: none;
   }
 
@@ -212,6 +242,10 @@
   @media (max-width: 680px) {
     .gallery {
       --gallery-width: 100%;
+    }
+
+    .demo-settings {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>
