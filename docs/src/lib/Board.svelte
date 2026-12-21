@@ -111,7 +111,7 @@
       e.isComposing ||
       e.altKey ||
       e.shiftKey ||
-      e.target.closest?.("[data-lab-preview]")
+      e.target.closest?.("[data-component-lab]")
     )
       return;
     if (dialog.open) {

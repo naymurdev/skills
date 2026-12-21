@@ -15,7 +15,7 @@ const featured = [login, buttons, ...inputBlocks];
 const components = [...otherActions, ...navigation, ...overlays, ...display];
 const effectsById = new Map(effects.map((effect) => [effect.id, effect]));
 
-function BentoGrid({ label, items }) {
+function BentoGrid({ label, items, renderDemo = (Demo) => <Demo /> }) {
   return (
     <section className="bento-grid" aria-label={label}>
       {items.map(({ id, name, Demo, size = "sample" }) => (
@@ -25,7 +25,7 @@ function BentoGrid({ label, items }) {
           className={`bento-card bento-${size} highlight-edge`}
           aria-label={name}
         >
-          <Demo />
+          {renderDemo(Demo)}
         </article>
       ))}
     </section>
@@ -46,7 +46,7 @@ function ComponentGallery() {
   );
 }
 
-export function mountPreviews(container) {
+export function mountPreviews(container, onEffectChange) {
   const styles = new CSSStyleSheet();
   styles.replaceSync([themeStyles, labStyles, effectStyles].join("\n"));
   const mounts = Array.from(container.querySelectorAll("[data-lab-preview]"), (host) => {
@@ -64,7 +64,13 @@ export function mountPreviews(container) {
         <LabPortalContainer.Provider value={shadow}>
           {effect ? (
             <div className="bento-layout">
-              <BentoGrid label={effect.name} items={[effect]} />
+              <BentoGrid
+                label={effect.name}
+                items={[effect]}
+                renderDemo={(Demo) => (
+                  <Demo onEffectChange={(settings) => onEffectChange(name, settings)} />
+                )}
+              />
             </div>
           ) : (
             <ComponentGallery />

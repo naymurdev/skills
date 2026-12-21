@@ -1,7 +1,7 @@
 <script>
   import Slider from "./Slider.svelte";
   import Code from "./Code.svelte";
-  import { palette, states } from "./data.js";
+  import { palette } from "./data.js";
   import { onDestroy } from "svelte";
   let base = $state(palette.Canvas),
     ratio = $state(30),
@@ -15,17 +15,6 @@
       padding +
       "px;",
   );
-  let open = $state(false),
-    timing = $state("0ms"),
-    selected = $state("Todo"),
-    pick;
-  function show(next, e) {
-    const animated =
-      e.detail > 0 && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    timing = animated ? (next ? "150ms ease-out" : "100ms ease-in") : "0ms";
-    open = next;
-    if (!open) pick.focus();
-  }
   let copied = $state(""),
     timer;
   async function copy(value) {
@@ -99,43 +88,6 @@
     unit="px"
   />
   <Code text={typeStyle} />
-</section>
-<section class="rule" id="motion">
-  <h2>Motion</h2>
-  <p>
-    Click to fade the menu in and out. Use Enter or Space on the same button for
-    an instant response.
-  </p>
-  <div class="motionDemo">
-    <button
-      class="secondary"
-      aria-expanded={open}
-      aria-controls="choices"
-      id="pick"
-      bind:this={pick}
-      onclick={(e) => show(!open, e)}
-      onkeydown={(e) => {
-        if (e.key === "Escape") show(false, e);
-      }}
-    >
-      Status · {selected} ⌄
-    </button>
-    <div id="choices" inert={!open} style:transition={"opacity " + timing}>
-      {#each states as choice}<button
-          onclick={(e) => {
-            selected = choice;
-            show(false, e);
-          }}
-          onkeydown={(e) => {
-            if (e.key === "Escape") show(false, e);
-          }}
-        >
-          {choice}
-        </button>{/each}
-    </div>
-    <output id="timing">{timing}</output>
-  </div>
-  <Code text={"transition: opacity " + timing + ";"} />
 </section>
 <section id="palette">
   <h2>Color palette</h2>

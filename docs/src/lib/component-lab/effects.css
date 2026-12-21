@@ -31,10 +31,7 @@
 }
 
 .fade-artwork[data-active="true"] {
-  mask-image: radial-gradient(
-    ellipse 120% 104% at 2% 5%,
-    black 22%, rgb(0 0 0 / 92%) 42%, rgb(0 0 0 / 48%) 65%, transparent 98%
-  );
+  mask-image: var(--lab-radial-mask);
 }
 
 .fade-stage[data-layout="edge"] .fade-artwork {
@@ -45,8 +42,7 @@
 }
 
 .fade-stage[data-layout="edge"] .fade-artwork[data-active="true"] {
-  mask-image: linear-gradient(to right, black 57%, transparent 98%),
-    linear-gradient(to bottom, black 51%, transparent 97%);
+  mask-image: var(--lab-edge-mask);
   mask-composite: intersect;
 }
 
@@ -269,12 +265,11 @@
 }
 
 .tilt-stage {
-  --tilt-scale: .91;
-  --tilt-offset-x: 6%;
+  container-type: inline-size;
   display: grid;
   place-items: center;
-  padding: clamp(24px, 5vw, 64px) clamp(18px, 5vw, 64px) clamp(44px, 6vw, 76px);
-  perspective: 1100px;
+  padding: clamp(24px, 5vw, 64px) clamp(18px, 5vw, 64px) clamp(52px, 6vw, 76px);
+  perspective: var(--lab-perspective);
   perspective-origin: 50% 50%;
 }
 .tilt-rig {
@@ -282,17 +277,13 @@
   width: min(100%, 880px);
   min-width: 0;
   transform-style: preserve-3d;
-  transition: transform 520ms var(--ease);
+  transition: transform var(--lab-tilt-transition, 520ms) var(--ease);
 }
 .tilt-rig[data-active="true"] {
-  transform: translate3d(var(--tilt-offset-x), 5%, 34px)
-    rotateZ(-4deg) rotateX(18deg) rotateY(15deg) scale(var(--tilt-scale));
+  transform: var(--lab-transform);
 }
 .tilt-stage[data-fade="true"] .operations-board {
-  mask-image: radial-gradient(
-    ellipse 120% 115% at 13% 12%,
-    black 28%, rgb(0 0 0 / 92%) 48%, rgb(0 0 0 / 48%) 72%, transparent 99%
-  );
+  mask-image: var(--lab-perspective-fade);
 }
 .tilt-status {
   --edge-origin: 100% 0%;
@@ -330,7 +321,7 @@
 }
 .blend-stage[data-active="true"]::before {
   clip-path: none;
-  mask-image: linear-gradient(to bottom, transparent 32%, black 68%);
+  mask-image: var(--lab-blend-mask);
 }
 .blend-dashboard { width: min(100%, 840px); min-width: 0; }
 
@@ -357,9 +348,6 @@
 @media (max-width: 760px) {
   .effect-stage { --stage-gutter: 14px; min-height: 425px; }
   .fade-artwork { inset: 20px var(--stage-gutter) 0; }
-  .fade-artwork[data-active="true"] {
-    mask-image: radial-gradient(ellipse 125% 62% at 3% 2%, black 28%, rgb(0 0 0 / 75%) 58%, transparent 98%);
-  }
   .incident-thread {
     width: min(calc(100% - 2 * var(--stage-gutter)), 420px);
     margin: 282px var(--stage-gutter) 20px;
@@ -369,14 +357,9 @@
   .incident-events { --event-gap: 12px; }
   .incident-events > li { gap: 8px; }
   .incident-events p { font-size: 12px; }
-  .tilt-stage {
-    --tilt-scale: .81;
-    --tilt-offset-x: 0%;
-    padding: 20px 14px 42px;
-    perspective: 850px;
-  }
+  .tilt-stage { padding: 20px 14px 42px; }
   .blend-stage { padding: 22px 14px; }
-  .tilt-status { right: 7px; bottom: -22px; max-width: calc(100% - 14px); padding: 7px 9px; }
+  .tilt-status { right: 14px; bottom: -22px; max-width: calc(100% - 28px); padding: 7px 9px; }
   .tilt-rig[data-active="true"] .tilt-status { transform: translateZ(32px); }
   .check-log-row { grid-template-columns: 16px minmax(0, 1fr) auto; }
   .check-log-status { display: none; }

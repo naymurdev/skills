@@ -2,7 +2,6 @@
   import Board from "#lib/Board.svelte";
   import ProjectControls from "#lib/ProjectControls.svelte";
   import ComponentLab from "#lib/ComponentLab.svelte";
-  import Showcase from "#lib/Showcase.svelte";
   import DesignTools from "#lib/DesignTools.svelte";
   import Icon from "#lib/Icon.svelte";
   import Code from "#lib/Code.svelte";
@@ -35,7 +34,7 @@
       <a href="#section-blend">Section Blend</a>
       <a href="#entrance-animation">Entrance Animation</a>
       <a href="#mix">Shade mixer</a>
-      <a href="#type">Typography</a><a href="#motion">Motion</a>
+      <a href="#type">Typography</a>
       <a href="#palette">Palette</a>
     </nav>
   </header>
@@ -45,10 +44,6 @@
   </section>
   <ProjectControls />
   <ComponentLab />
-  <details class="effect-settings">
-    <summary>Effect settings and CSS</summary>
-    <Showcase />
-  </details>
   <DesignTools />
   <footer class="rule">
     <a href="../">All skills</a><a
@@ -62,11 +57,5 @@
 <style>
   .detail :global(.rule)::after {
     width: min(100vw - 24px, 990px);
-  }
-
-  .effect-settings > summary {
-    padding-block: 12px;
-    cursor: pointer;
-    font-weight: 520;
   }
 </style>

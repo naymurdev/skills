@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button, Toggle, ToggleGroup } from '@base-ui/react';
 import { Activity01Icon, PlayIcon, Tick02Icon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
@@ -128,9 +128,13 @@ function IncidentThread() {
   );
 }
 
-function RadialFade() {
+function RadialFade({ onEffectChange }) {
   const [active, setActive] = useState(true);
   const [layout, setLayout] = useState('layered');
+
+  useEffect(() => {
+    onEffectChange({ active, layout });
+  }, [active, layout, onEffectChange]);
 
   return (
     <div className="effect-example">
@@ -149,9 +153,13 @@ function RadialFade() {
   );
 }
 
-function Perspective() {
+function Perspective({ onEffectChange }) {
   const [tilted, setTilted] = useState(true);
   const [fade, setFade] = useState(true);
+
+  useEffect(() => {
+    onEffectChange({ tilted, fade });
+  }, [tilted, fade, onEffectChange]);
 
   return (
     <div className="effect-example">
@@ -186,8 +194,12 @@ function CheckLog() {
   );
 }
 
-function SectionBlend() {
+function SectionBlend({ onEffectChange }) {
   const [active, setActive] = useState(true);
+
+  useEffect(() => {
+    onEffectChange({ active });
+  }, [active, onEffectChange]);
 
   return (
     <div className="effect-example">
