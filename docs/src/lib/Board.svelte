@@ -110,7 +110,8 @@
       e.repeat ||
       e.isComposing ||
       e.altKey ||
-      e.shiftKey
+      e.shiftKey ||
+      e.target.closest?.("[data-component-lab]")
     )
       return;
     if (dialog.open) {

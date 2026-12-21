@@ -2,5 +2,9 @@
   "extends": "$app/tsconfig",
   "include": ["src", "test", "*"],
   "exclude": ["src/service-worker"],
-  "compilerOptions": { "types": ["$app/types", "node"], "noImplicitAny": false }
+  "compilerOptions": {
+    "types": ["$app/types", "node"],
+    "noImplicitAny": false,
+    "jsx": "react-jsx"
+  }
 }

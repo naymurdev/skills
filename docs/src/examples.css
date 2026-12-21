@@ -4,7 +4,6 @@ button.copied {
 nav,
 .switches,
 .snippet,
-.setting,
 .ramp,
 .sample > div,
 .typeDemo > div {
@@ -38,23 +37,12 @@ section,
 h2 {
   scroll-margin-top: 20px;
 }
-.stage,
-.typeDemo,
-.motionDemo {
+.typeDemo {
   margin-top: 18px;
   background: #08090a;
   border-radius: 12px;
   overflow: hidden;
   color: #f7f8f8;
-}
-.stage {
-  display: grid;
-  place-items: center;
-  padding: 40px 18px;
-}
-.art {
-  width: min(100%, 410px);
-  position: relative;
 }
 .typeDemo > div {
   padding: 12px 16px;
@@ -67,24 +55,8 @@ h2 {
   font-size: 13px;
   color: #a5afff;
 }
-.setting {
-  gap: 12px;
+.rule > .grid-slider {
   margin-top: 18px;
-  font-size: 14px;
-}
-.setting[hidden] {
-  display: none;
-}
-.setting input {
-  min-width: 0;
-  flex: 1;
-  accent-color: #5e6ad2;
-  cursor: pointer;
-}
-.setting output {
-  width: 44px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
 }
 .snippet {
   gap: 12px;
@@ -135,38 +107,6 @@ h2 {
   outline: 1px solid #111;
   z-index: 1;
 }
-.motionDemo {
-  padding: 24px;
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  position: relative;
-}
-.motionDemo button,
-#choices {
-  width: 184px;
-}
-#choices {
-  background: #161718;
-  border: 1px solid #323334;
-  border-radius: 8px;
-  overflow: hidden;
-}
-#choices[inert] {
-  opacity: 0;
-}
-#choices button {
-  padding: 7px 12px;
-  font-size: 14px;
-}
-#choices button:is(:hover, :focus-visible) {
-  background: #303136;
-  outline-offset: -2px;
-}
-#timing {
-  color: #a5afff;
-  font-size: 13px;
-}
 .swatches {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   row-gap: 16px;
@@ -179,22 +119,15 @@ h2 {
     padding: 12px;
     font-size: 13px;
   }
-  .stage {
-    padding: 26px 12px;
-  }
   .typeDemo > div {
     flex-wrap: wrap;
   }
 }
-.lab,
-.transitionSample,
-.stage {
+.lab {
   font:
     14px Inter,
     sans-serif;
   letter-spacing: -0.015em;
-}
-.lab {
   background: #08090a;
   border-radius: 12px;
   padding: 22px;
@@ -204,14 +137,11 @@ h2 {
   gap: 14px;
   color: #f7f8f8;
 }
-.labBox,
-.art {
+.labBox {
   border: 1px solid #303136;
   border-radius: 10px;
   background: #111214;
   overflow: hidden;
-}
-.labBox {
   padding: 12px 16px;
   display: grid;
   align-content: space-between;
@@ -219,35 +149,25 @@ h2 {
 }
 .labLine,
 #people > div,
-.lab label,
-.art > div,
-.kanban b,
-.kanban > div > div > div,
-.notes > div {
+.lab label {
   display: flex;
   align-items: center;
   gap: 9px;
 }
-.labLine,
-.notes > div {
+.labLine {
   justify-content: space-between;
   min-height: 30px;
 }
-.lab b,
-.kanban b {
+.lab b {
   font-weight: 550;
 }
 .labLine span,
 #people div > span:last-child,
-#activity,
-.art small,
-.kanban small {
+#activity {
   color: #a2a6b0;
   font-size: 12px;
 }
-#people div > span:last-child,
-.art small:last-child,
-.art .avatar {
+#people div > span:last-child {
   margin-left: auto;
 }
 #people > div {
@@ -317,149 +237,9 @@ span.level1 {
 .bars button.active {
   background: #929fff;
 }
-.art {
-  width: 88%;
-  margin-bottom: -66px;
-  background: #18191c;
-}
-.art > div {
-  padding: 12px 18px;
-  height: 48px;
-  border-bottom: 1px solid #333439;
-  white-space: nowrap;
-}
-.artTitle {
-  font-weight: 590;
-}
-#perspective .stage {
-  padding: 42px 20px;
-}
-.kanban {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  width: 90%;
-  font-size: 13px;
-}
-.kanban b {
-  margin: 0 0 10px 4px;
-}
-.kanban > div > div {
-  background: #1a1b1f;
-  border: 1px solid #37383d;
-  border-radius: 8px;
-  margin-bottom: 9px;
-  padding: 12px;
-  line-height: 1.5;
-}
-.kanban small {
-  display: block;
-  margin-bottom: 4px;
-}
-.kanban > div > div > div {
-  margin-top: 14px;
-  color: #a2a6b0;
-  font-size: 11px;
-}
-.kanban .avatar {
-  width: 18px;
-  height: 18px;
-  font-size: 9px;
-}
-#compare {
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  padding: 6px 9px;
-  font-size: 13px;
-}
-.transitionSample {
-  margin-top: 18px;
-  border-radius: 12px;
-  color: #f7f8f8;
-  display: grid;
-  gap: 88px;
-  padding: 36px clamp(22px, 6vw, 52px);
-}
-.transitionSample strong {
-  display: block;
-  font-size: clamp(24px, 4vw, 34px);
-  font-weight: 570;
-  letter-spacing: -0.05em;
-  margin: 6px 0 16px;
-}
-.transitionSample small {
-  font-size: 13px;
-  color: #d2d7ff;
-}
-.milestones {
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px solid #a6ade5;
-  margin-top: 30px;
-  color: #d9dcff;
-  font-size: 13px;
-}
-.milestones span:before {
-  display: block;
-  content: "";
-  width: 9px;
-  height: 9px;
-  background: #e2e5ff;
-  border-radius: 50%;
-  margin: -5px auto 10px;
-}
-.milestones span:first-child:before {
-  margin-left: 0;
-}
-.milestones span:last-child:before {
-  margin-right: 0;
-}
-.notes > div {
-  border-top: 1px solid #ffffff25;
-  padding: 12px 0;
-}
-.notes span {
-  font-size: 12px;
-  color: #adb5ff;
-}
 @media (max-width: 590px) {
   .lab {
     grid-template-columns: 1fr;
     padding: 12px;
-  }
-  .art {
-    width: 100%;
-    font-size: 12px;
-  }
-  .art > div {
-    padding: 10px;
-    gap: 6px;
-  }
-  .art small:not(:last-child) {
-    display: none;
-  }
-  .kanban {
-    width: 90%;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    overflow-wrap: anywhere;
-    font-size: 11px;
-    gap: 5px;
-  }
-  .kanban > div:last-child {
-    display: none;
-  }
-  .kanban > div > div {
-    padding: 6px;
-  }
-  .kanban b {
-    font-size: 10px;
-    gap: 3px;
-  }
-  #perspective .stage {
-    padding: 24px 12px;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .transitionSample {
-    font-size: 12px;
   }
 }
