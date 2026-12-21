@@ -15,9 +15,7 @@
   </head>
   <body>
     <main class="detail">
-      <a class="back" href="../"
-        ><i data-icon="left"></i>UI Skill for Agents</a
-      >
+      <a class="back" href="../"><i data-icon="left"></i>UI Skill for Agents</a>
       <header class="rule">
         <h1>Linear Taste</h1>
         <p>
@@ -42,8 +40,10 @@
           Code.
         </p>
         <nav aria-label="Explore Linear Taste">
-          <a href="#play">Playground</a><a href="#keys">Shortcuts</a>
-          <a href="#showcase">Effects</a><a href="#mix">Shade mixer</a>
+          <a href="#play">Playground</a><a href="#components">Components</a>
+          <a href="#showcase">Radial Fade</a
+          ><a href="#perspective">3D Perspective</a
+          ><a href="#blend">Section Blend</a><a href="#mix">Shade mixer</a>
           <a href="#type">Typography</a><a href="#motion">Motion</a>
           <a href="#palette">Palette</a>
         </nav>
@@ -61,52 +61,114 @@
           Click a row to edit it. Changes stay in this preview.
         </p>
       </section>
-      <section class="rule">
-        <h2 id="keys">Keyboard shortcuts</h2>
-        <dl>
-          <dt>New issue</dt>
-          <dd><kbd>C</kbd></dd>
-          <dt>Search issues</dt>
-          <dd><kbd>/</kbd></dd>
-          <dt>Move between issues</dt>
-          <dd><kbd>↑</kbd> <kbd>↓</kbd></dd>
-          <dt>Open selected issue</dt>
-          <dd><kbd>Enter</kbd></dd>
-          <dt>Save issue</dt>
-          <dd><kbd class="mod">Ctrl</kbd> <kbd>Enter</kbd></dd>
-          <dt>Close or clear search</dt>
-          <dd><kbd>Esc</kbd></dd>
-        </dl>
-      </section>
-      <section class="rule" id="showcase">
-        <h2>Showcase effects</h2>
-        <p>
-          Compare treatments on a decorative preview. Keep live controls sharp
-          and flat.
-        </p>
-        <div class="switches" aria-label="Preview effect" role="group">
-          <button data-mode="flat">Flat</button
-          ><button data-mode="fade">Radial Fade</button>
-          <button data-mode="tilt">3D Perspective</button
-          ><button data-mode="blend">Section Blend</button>
-        </div>
-        <div class="stage" aria-hidden="true">
-          <div class="blendSample" hidden><span>Product overview</span><span>Release notes</span></div>
-          <div class="art">
-            <div class="sample">
-              <div class="sampleHead">Release checklist <span>2 / 4</span></div>
-              <div><i class="status s2">✓</i>Review navigation icons</div>
-              <div><i class="status s2">✓</i>Check color contrast</div>
-              <div><i class="status s1"></i>Polish focus states</div>
-              <div><i class="status"></i>Publish release notes</div>
+      <section class="rule" id="components">
+        <h2>Project controls</h2>
+        <div class="lab">
+          <div class="labBox">
+            <div class="labLine">
+              <b>Priority</b><button id="priority"></button>
+            </div>
+            <div class="labLine">
+              <b>Notifications</b
+              ><button
+                role="switch"
+                id="alerts"
+                aria-label="Notifications"
+                aria-checked="true"
+              ></button>
+            </div>
+            <div class="labLine">
+              <b>Assignee</b><button id="assignee"></button>
             </div>
           </div>
+          <div class="labBox">
+            <div class="labLine">
+              <b>Release checklist</b><span id="tasks"></span>
+            </div>
+            <div class="track"><div></div></div>
+            <label
+              ><input type="checkbox" checked />Review navigation icons</label
+            >
+            <label><input type="checkbox" checked />Check color contrast</label>
+            <label><input type="checkbox" />Polish focus states</label>
+            <label><input type="checkbox" />Publish release notes</label>
+          </div>
+          <div class="labBox">
+            <div class="labLine"><b>Members</b><span>3 active</span></div>
+            <div id="people"></div>
+          </div>
+          <div class="labBox">
+            <div class="labLine">
+              <b>Activity</b><span id="period">Last 14 days</span>
+            </div>
+            <div class="bars"></div>
+            <div id="activity" aria-live="polite"></div>
+          </div>
         </div>
-        <p id="explain" class="hint" aria-live="polite"></p>
-        <label class="setting" id="strength"
-          ><span></span><input type="range" id="amount" /><output
-            for="amount"
-          ></output
+      </section>
+      <section class="rule" id="showcase">
+        <h2>Radial Fade</h2>
+        <p>
+          Keep the first rows sharp while the rest of the list fades into the
+          page.
+        </p>
+        <div class="stage" aria-hidden="true"><div class="art"></div></div>
+        <label class="setting"
+          >Solid area<input
+            type="range"
+            id="fade"
+            min="0"
+            max="100"
+            value="40" /><output for="fade"></output
+        ></label>
+        <div class="snippet"></div>
+      </section>
+      <section class="rule" id="perspective">
+        <h2>3D Perspective</h2>
+        <p>
+          Adjust the angle of a project board. Set it to zero for a straight-on
+          view.
+        </p>
+        <div class="stage" aria-hidden="true"><div class="kanban"></div></div>
+        <label class="setting"
+          >Tilt<input
+            type="range"
+            id="tilt"
+            min="0"
+            max="35"
+            value="18" /><output for="tilt"></output
+        ></label>
+        <div class="snippet"></div>
+      </section>
+      <section class="rule" id="blend">
+        <div class="intro">
+          <h2>Section Blend</h2>
+          <button id="compare" aria-pressed="true">Turn blend off</button>
+        </div>
+        <p>
+          Compare the transition from a cycle overview to its release notes with
+          and without a hard edge.
+        </p>
+        <div class="transitionSample">
+          <div class="cycleTop">
+            <small>Design · Cycle 04</small><strong>Ready for release</strong>
+            <div class="milestones">
+              <span>Design</span><span>Review</span><span>Shipped</span>
+            </div>
+          </div>
+          <div class="notes">
+            <small>Version 2.4</small><strong>Release notes</strong>
+            <div>Keyboard navigation <span>Added</span></div>
+            <div>Issue filters <span>Updated</span></div>
+          </div>
+        </div>
+        <label class="setting"
+          >Blend width<input
+            type="range"
+            id="width"
+            min="0"
+            max="100"
+            value="80" /><output for="width"></output
         ></label>
         <div class="snippet"></div>
       </section>

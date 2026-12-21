@@ -51,9 +51,123 @@ const seed = [
 ];
 let issues;
 const board = $(".board");
-const options = states
-  .map((s, i) => `<option value="${i}">${s}</option>`)
-  .join("");
+const statusIcon = (i) =>
+  '<i class="status s' +
+  i +
+  '" aria-hidden="true">' +
+  (i === 2 ? "✓" : "") +
+  "</i>";
+const statusItems = states.map((name, i) => statusIcon(i) + name);
+const caret =
+  '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+// One shared top-layer menu also works inside the issue dialog.
+const menu = document.createElement("div");
+menu.popover = "manual";
+menu.className = "pickerMenu";
+menu.setAttribute("role", "menu");
+let trigger, anchorTop;
+document.addEventListener("pointerdown", (e) => {
+  if (!menu.contains(e.target) && !trigger?.contains(e.target)) closeMenu();
+});
+function closeMenu() {
+  if (menu.matches(":popover-open")) menu.hidePopover();
+}
+menu.addEventListener("beforetoggle", (event) => {
+  if (event.newState === "closed")
+    trigger?.setAttribute("aria-expanded", "false");
+});
+window.addEventListener("resize", closeMenu);
+document.addEventListener(
+  "scroll",
+  (event) => {
+    if (
+      menu.matches(":popover-open") &&
+      !menu.contains(event.target) &&
+      trigger.getBoundingClientRect().top !== anchorTop
+    )
+      closeMenu();
+  },
+  true,
+);
+function picker(button, items, index, label, change) {
+  button.value = index;
+  button.type = "button";
+  button.classList.add("picker");
+  button.setAttribute("aria-label", label);
+  button.setAttribute("aria-haspopup", "menu");
+  button.setAttribute("aria-expanded", "false");
+  function paint() {
+    button.innerHTML = items[button.value] + caret;
+    button.setAttribute("aria-label", label + ", " + button.textContent.trim());
+  }
+  paint();
+  button.onclick = () => {
+    if (trigger === button && menu.matches(":popover-open")) return closeMenu();
+    closeMenu();
+    trigger = button;
+    (button.closest("dialog") || document.body).append(menu);
+    menu.setAttribute("aria-label", label);
+    menu.replaceChildren();
+    items.forEach((item, i) => {
+      const option = document.createElement("button");
+      option.type = "button";
+      option.setAttribute("role", "menuitemradio");
+      option.setAttribute("aria-checked", Number(button.value) === i);
+      option.tabIndex = -1;
+      option.innerHTML = item;
+      option.onclick = () => {
+        button.value = i;
+        paint();
+        closeMenu();
+        button.focus({ preventScroll: true });
+        change?.(i);
+      };
+      menu.append(option);
+    });
+    button.setAttribute("aria-expanded", "true");
+    menu.showPopover();
+    const r = button.getBoundingClientRect();
+    anchorTop = r.top;
+    const h = menu.offsetHeight;
+    menu.style.left =
+      Math.max(
+        8,
+        Math.min(innerWidth - menu.offsetWidth - 8, r.right - menu.offsetWidth),
+      ) + "px";
+    menu.style.top =
+      (r.bottom + h + 8 < innerHeight
+        ? r.bottom + 5
+        : Math.max(6, r.top - h - 5)) + "px";
+    menu.children[button.value].focus({ preventScroll: true });
+  };
+  button.onkeydown = (e) => {
+    if (["ArrowUp", "ArrowDown"].includes(e.key)) {
+      e.preventDefault();
+      e.stopPropagation();
+      button.click();
+    }
+  };
+}
+menu.onkeydown = (e) => {
+  e.stopPropagation();
+  const list = [...menu.children],
+    i = list.indexOf(document.activeElement);
+  const next = {
+    ArrowDown: (i + 1) % list.length,
+    ArrowUp: (i + list.length - 1) % list.length,
+    Home: 0,
+    End: list.length - 1,
+  }[e.key];
+  if (next !== undefined) {
+    e.preventDefault();
+    list[next].focus();
+  }
+  if (e.key === "Escape" || e.key === "Tab") {
+    if (e.key === "Escape") e.preventDefault();
+    closeMenu();
+    trigger.focus({ preventScroll: true });
+  }
+};
 const graph = `<svg class="graph" viewBox="0 0 360 100" aria-label="Cycle progress over time" role="img">
   <path d="M0 12H360M0 49H360M0 86H360" stroke="#27292f" stroke-dasharray="3 4"/>
   <path d="M0 86L360 9" stroke="#64666e" stroke-dasharray="5 5"/>
@@ -68,12 +182,21 @@ board.innerHTML = `
   </div>
   <div class="stats"><div><b>Cycle progress</b><strong id="percent"></strong><small id="count"></small></div>${graph}</div>
   <div class="row group"><span>Issues</span><span class="muted" id="total"></span><span id="ring" role="img"></span>
-    <select class="push" id="filter" aria-label="Filter by status"><option value="">All statuses</option>${options}</select>
+    <button class="push" id="filter"></button>
   </div>
   <div id="search" hidden><div class="row"><input id="query" type="search" placeholder="Search issues…" aria-label="Search by title or ID"><button id="closeSearch" aria-label="Close search"><kbd>Esc</kbd></button></div></div>
   <div id="rows"></div>`;
 const query = $("#query"),
   filter = $("#filter");
+function setFilter() {
+  picker(
+    filter,
+    ["All statuses", ...statusItems],
+    0,
+    "Filter by status",
+    render,
+  );
+}
 function render() {
   const done = issues.filter((issue) => issue.status === 2).length;
   $("#percent").textContent = Math.round((100 * done) / issues.length) + "%";
@@ -89,7 +212,7 @@ function render() {
   $("#count").textContent = done + " of " + issues.length + " complete";
   const shown = issues.filter(
     (issue) =>
-      (!filter.value || issue.status === Number(filter.value)) &&
+      (filter.value === "0" || issue.status === Number(filter.value) - 1) &&
       (issue.id + " " + issue.title)
         .toLowerCase()
         .includes(query.value.trim().toLowerCase()),
@@ -108,21 +231,23 @@ function render() {
   for (const issue of shown) {
     const row = document.createElement("div");
     row.className = "row";
-    row.innerHTML = `<span class="id">${issue.id}</span><button></button>
-      <span class="state"><i class="status s${issue.status}">${issue.status === 2 ? "✓" : ""}</i>${states[issue.status]}
-        <select aria-label="Status for ${issue.id}">${options}</select>
-      </span><span class="avatar" style="--bg:${issue.color}">${issue.owner}</span>`;
-    const btn = row.querySelector("button"),
-      select = row.querySelector("select");
+    row.innerHTML = `<span class="id">${issue.id}</span><button class="issueTitle"></button>
+      <button class="state" id="state-${issue.id}"></button><span class="avatar" style="--bg:${issue.color}">${issue.owner}</span>`;
+    const btn = row.querySelector(".issueTitle");
     btn.textContent = issue.title;
     btn.onclick = () => edit(issue);
-    select.value = issue.status;
-    select.onchange = () => {
-      issue.status = Number(select.value);
-      render();
-      ($('[aria-label="Status for ' + issue.id + '"]') || filter).focus();
-      notify("Status updated");
-    };
+    picker(
+      row.querySelector(".state"),
+      statusItems,
+      issue.status,
+      "Status for " + issue.id,
+      (i) => {
+        issue.status = i;
+        render();
+        ($("#state-" + issue.id) || filter).focus({ preventScroll: true });
+        notify("Status updated");
+      },
+    );
     $("#rows").append(row);
   }
   if (!interactive) {
@@ -139,7 +264,8 @@ function reset() {
     owner,
     color,
   }));
-  query.value = filter.value = "";
+  query.value = "";
+  setFilter();
   $("#search").hidden = true;
   render();
 }
@@ -153,7 +279,7 @@ function edit(issue) {
     : "New issue";
   $("#action").textContent = issue ? "Save changes" : "Create issue";
   title.value = issue?.title || "";
-  $("#status").value = issue?.status ?? 0;
+  picker($("#status"), statusItems, issue?.status ?? 0, "Issue status");
   dialog.querySelector("form").onsubmit = (event) => {
     event.preventDefault();
     const data = {
@@ -169,11 +295,12 @@ function edit(issue) {
         color: "#aab3fa",
       });
     dialog.close();
-    query.value = filter.value = "";
+    query.value = "";
+    setFilter();
     $("#search").hidden = true;
     render();
     document
-      .querySelectorAll("#rows button")
+      .querySelectorAll("#rows .issueTitle")
       [issue ? issues.indexOf(issue) : 0].focus();
     notify(issue ? "Issue updated" : "Issue created");
   };
@@ -181,13 +308,12 @@ function edit(issue) {
   title.focus();
 }
 if (interactive) {
-  $(".mod").textContent = mod;
   document.body.insertAdjacentHTML(
     "beforeend",
     `<dialog aria-labelledby="dialogTitle"><form>
     <h2 id="dialogTitle"></h2>
     <label for="title">Issue title</label><input id="title" required pattern=".*\\S.*" maxlength="90" autocomplete="off">
-    <label for="status">Status</label><select id="status">${options}</select>
+    <label for="status">Status</label><button id="status" type="button"></button>
     <div class="actions"><button type="button" class="secondary">Cancel</button>
     <button class="primary" aria-keyshortcuts="${mod === "⌘" ? "Meta" : "Control"}+Enter"><span id="action"></span><kbd>${mod} Enter</kbd></button></div>
   </form></dialog>`,
@@ -198,7 +324,7 @@ if (interactive) {
     reset();
     notify("Preview reset");
   };
-  filter.onchange = query.oninput = render;
+  query.oninput = render;
   $(".searchBtn").onclick = () => {
     $("#search").hidden = false;
     query.focus();
@@ -210,7 +336,13 @@ if (interactive) {
     $(".searchBtn").focus();
   };
   document.addEventListener("keydown", (event) => {
-    if (event.isComposing || event.repeat || event.altKey || event.shiftKey)
+    if (
+      menu.matches(":popover-open") ||
+      event.isComposing ||
+      event.repeat ||
+      event.altKey ||
+      event.shiftKey
+    )
       return;
     const key = event.key;
     if ($("dialog").open) {
@@ -226,7 +358,7 @@ if (interactive) {
       $("#closeSearch").click();
       return;
     }
-    if (event.target.closest("input,select,textarea,[contenteditable]")) return;
+    if (event.target.closest("input,textarea,[contenteditable]")) return;
     if (key === "c" || key === "/") {
       event.preventDefault();
       $(key === "c" ? "#new" : ".searchBtn").click();
@@ -235,7 +367,7 @@ if (interactive) {
       ["ArrowDown", "ArrowUp"].includes(key) &&
       board.contains(event.target)
     ) {
-      const buttons = [...document.querySelectorAll("#rows button")];
+      const buttons = [...document.querySelectorAll("#rows .issueTitle")];
       if (!buttons.length) return;
       event.preventDefault();
       const i = buttons.indexOf(event.target);

@@ -371,7 +371,7 @@ dialog kbd {
 .row:last-child {
   border: 0;
 }
-.row > button {
+.row > .issueTitle {
   min-width: 0;
   text-align: left;
   align-self: stretch;
@@ -404,15 +404,6 @@ dialog kbd {
   width: 106px;
   flex: none;
 }
-.state select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
-}
-.state:focus-within {
-  outline: 2px solid #a5afff;
-}
 .state:hover {
   color: white;
 }
@@ -444,20 +435,21 @@ dialog kbd {
   font-size: 13px;
   min-height: 40px;
 }
-.group select {
-  max-width: 42%;
-  font-size: 13px;
-}
+
 .detail .row:not(.group):hover,
 .detail .row:focus-within {
   background: #1a1b20;
 }
-.detail .board button:hover,
-dialog button:hover {
-  outline: 1px solid #aaa;
+.picker:hover,
+.secondary:hover,
+.searchBtn:hover {
+  background: #28292e;
+}
+.primary:hover {
+  background: #5661bf;
 }
 #query {
-  width: 100%;
+  flex: 1;
   min-width: 0;
   border: 1px solid #48494e;
   border-radius: 6px;
@@ -476,7 +468,7 @@ dialog label {
   margin: 18px 0 6px;
 }
 dialog input,
-dialog select {
+dialog #status {
   padding: 10px;
   border: 1px solid #686972;
   width: 100%;
@@ -578,4 +570,70 @@ dialog select {
   border-radius: 50%;
   background: conic-gradient(#a5afff var(--progress), #454750 0);
   mask-image: radial-gradient(closest-side, transparent 58%, black 64%);
+}
+kbd,
+#closeSearch {
+  white-space: nowrap;
+  flex: none;
+}
+.picker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  padding: 5px 6px;
+  border-radius: 5px;
+  font-size: 13px;
+  color: #d9dce4;
+}
+.picker svg {
+  margin-left: auto;
+  color: #9499a2;
+}
+.picker.state {
+  width: 123px;
+}
+.pickerMenu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  min-width: 189px;
+  max-height: 85vh;
+  padding: 4px;
+  background: #1a1b1f;
+  color: #f7f8f8;
+  border: 1px solid #37393e;
+  border-radius: 8px;
+  font:
+    13px Inter,
+    sans-serif;
+  box-shadow: 0 6px 18px #0003;
+}
+.pickerMenu button {
+  width: 100%;
+  border-radius: 5px;
+  padding: 9px;
+  gap: 9px;
+  text-align: left;
+}
+.pickerMenu button:focus,
+.pickerMenu button:hover {
+  background: #303138;
+  outline: none;
+}
+.pickerMenu:has(button:hover) button:focus:not(:hover) {
+  background: none;
+}
+.pickerMenu [aria-checked="true"]:after {
+  content: "✓";
+  margin-left: auto;
+  color: #adb6ff;
+}
+@container (max-width:530px) {
+  .picker.state {
+    font-size: 12px;
+    width: 108px;
+    padding-inline: 2px;
+    gap: 5px;
+  }
 }
