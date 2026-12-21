@@ -60,6 +60,11 @@
       ? `clip-path: none;\nmask-image: ${sectionMask};`
       : "clip-path: inset(50% 0 0);\nmask-image: none;",
   );
+  let effectCode = $derived({
+    "radial-fade": radialCode,
+    "3d-tilt": tiltCode,
+    "section-blend": blendCode,
+  });
 
   onMount(() => {
     let disposed = false;
@@ -109,53 +114,58 @@
     {#each previews as { id, demo, title } (id)}
       <section {id} aria-labelledby={id + "-title"}>
         <h2 id={id + "-title"}>{title}</h2>
-        <div data-lab-preview={demo}></div>
-        {#if demo === "radial-fade"}
-          <div class="demo-settings">
-            {#if radial.layout === "edge"}
-              <Slider
-                id="edge-solid-area"
-                label="Solid area"
-                min={6}
-                max={85}
-                unit="%"
-                bind:value={edgeArea}
-                disabled={!radial.active}
-              />
-            {:else}
-              <Slider
-                id="radial-solid-area"
-                label="Solid area"
-                max={52}
-                unit="%"
-                bind:value={() => solidArea, (value) => (radialArea = value)}
-                disabled={!radial.active}
-              />
-            {/if}
-            <Code text={radialCode} />
-          </div>
-        {:else if demo === "3d-tilt"}
-          <div class="demo-settings">
-            <Slider
-              id="tilt-angle"
-              label="X rotation"
-              max={35}
-              unit="°"
-              bind:value={tiltAngle}
-              disabled={!tilt.tilted}
-            />
-            <Code text={tiltCode} />
-          </div>
-        {:else if demo === "section-blend"}
-          <div class="demo-settings">
-            <Slider
-              id="blend-width"
-              label="Blend width"
-              unit="%"
-              bind:value={blendWidth}
-              disabled={!blend.active}
-            />
-            <Code text={blendCode} />
+        <lab-preview data-lab-preview={demo}>
+          {#if effectCode[demo]}
+            <div class="demo-control" slot="effect-control">
+              {#if demo === "radial-fade"}
+                {#if radial.layout === "edge"}
+                  <Slider
+                    id="edge-solid-area"
+                    label="Solid area"
+                    min={6}
+                    max={85}
+                    unit="%"
+                    variant="grid"
+                    bind:value={edgeArea}
+                    disabled={!radial.active}
+                  />
+                {:else}
+                  <Slider
+                    id="radial-solid-area"
+                    label="Solid area"
+                    max={52}
+                    unit="%"
+                    variant="grid"
+                    bind:value={() => solidArea, (value) => (radialArea = value)}
+                    disabled={!radial.active}
+                  />
+                {/if}
+              {:else if demo === "3d-tilt"}
+                <Slider
+                  id="tilt-angle"
+                  label="X rotation"
+                  max={35}
+                  unit="°"
+                  variant="grid"
+                  bind:value={tiltAngle}
+                  disabled={!tilt.tilted}
+                />
+              {:else if demo === "section-blend"}
+                <Slider
+                  id="blend-width"
+                  label="Blend width"
+                  unit="%"
+                  variant="grid"
+                  bind:value={blendWidth}
+                  disabled={!blend.active}
+                />
+              {/if}
+            </div>
+          {/if}
+        </lab-preview>
+        {#if effectCode[demo]}
+          <div class="demo-code">
+            <Code text={effectCode[demo]} />
           </div>
         {/if}
       </section>
@@ -180,12 +190,22 @@
 
   h2,
   p,
-  .demo-settings {
+  .demo-code {
     max-width: 680px;
     margin-inline: auto;
   }
 
+  .demo-control {
+    width: min(100%, 420px);
+    margin-top: 16px;
+  }
+
+  [data-lab-preview]:not([data-mounted]) > .demo-control {
+    display: none;
+  }
+
   [data-lab-preview] {
+    display: block;
     margin-top: 16px;
   }
 

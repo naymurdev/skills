@@ -54,6 +54,7 @@ export function mountPreviews(container, onEffectChange) {
     shadow.adoptedStyleSheets = [styles];
     const outlet = document.createElement("div");
     shadow.append(outlet);
+    host.dataset.mounted = "";
     return { root: createRoot(outlet), shadow, name: host.getAttribute("data-lab-preview") };
   });
 
@@ -68,7 +69,10 @@ export function mountPreviews(container, onEffectChange) {
                 label={effect.name}
                 items={[effect]}
                 renderDemo={(Demo) => (
-                  <Demo onEffectChange={(settings) => onEffectChange(name, settings)} />
+                  <>
+                    <Demo onEffectChange={(settings) => onEffectChange(name, settings)} />
+                    <slot name="effect-control" />
+                  </>
                 )}
               />
             </div>
