@@ -23,29 +23,55 @@
     },
   ];
 
+  const poseControls = [
+    {
+      label: "Rotation",
+      unit: "°",
+      axes: [
+        { key: "rotationX", label: "X rotation", min: 0, max: 35 },
+        { key: "rotationY", label: "Y rotation", min: -25, max: 25 },
+        { key: "rotationZ", label: "Z rotation", min: -12, max: 12 },
+      ],
+    },
+    {
+      label: "Position",
+      unit: "%",
+      axes: [
+        { key: "offsetX", label: "X offset", min: -8, max: 8 },
+        { key: "offsetY", label: "Y offset", min: -10, max: 10 },
+      ],
+    },
+  ];
+
   let gallery;
   let failed = $state(false);
   const compact = new MediaQuery("(max-width: 760px)");
   const effectState = $state({
     "radial-fade": { active: true, layout: "layered" },
-    "3d-tilt": { tilted: true, fade: true },
+    "3d-tilt": { tilted: true, fade: true, frame: null },
     "section-blend": { active: true },
   });
 
   let radialArea = $state();
   let edgeArea = $state(57);
-  let tiltAngle = $state(18);
+  let tiltSettings = $state({
+    rotationX: 18,
+    rotationY: 15,
+    rotationZ: -4,
+    offsetX: 0,
+    offsetY: 0,
+  });
   let blendWidth = $state(36);
 
   let solidArea = $derived(radialArea ?? (compact.current ? 28 : 22));
   let radialLayerMask = $derived(layeredMask(solidArea, compact.current));
   let radialEdgeMask = $derived(edgeMask(edgeArea));
-  let pose = $derived(perspectivePose(tiltAngle, compact.current));
   let sectionMask = $derived(blendMask(blendWidth));
 
   let radial = $derived(effectState["radial-fade"]);
   let tilt = $derived(effectState["3d-tilt"]);
   let blend = $derived(effectState["section-blend"]);
+  let pose = $derived(perspectivePose(tiltSettings, compact.current, tilt.frame));
   let radialCode = $derived.by(() => {
     if (!radial.active) return "mask-image: none;";
     if (radial.layout === "edge")
@@ -103,6 +129,7 @@
   style:--lab-edge-mask={radialEdgeMask}
   style:--lab-perspective={pose.depth}
   style:--lab-transform={pose.transform}
+  style:--lab-tilt-badge-depth={pose.badgeDepth}
   style:--lab-perspective-fade={perspectiveFade}
   style:--lab-blend-mask={sectionMask}
 >
@@ -139,14 +166,25 @@
                   />
                 {/if}
               {:else if demo === "3d-tilt"}
-                <Slider
-                  id="tilt-angle"
-                  label="X rotation"
-                  max={35}
-                  unit="°"
-                  bind:value={tiltAngle}
-                  disabled={!tilt.tilted}
-                />
+                <div class="pose-controls">
+                  {#each poseControls as group (group.label)}
+                    <fieldset disabled={!tilt.tilted}>
+                      <legend>{group.label}</legend>
+                      <div class="pose-axes">
+                        {#each group.axes as axis (axis.key)}
+                          <Slider
+                            id={"tilt-" + axis.key}
+                            label={axis.label}
+                            min={axis.min}
+                            max={axis.max}
+                            unit={group.unit}
+                            bind:value={tiltSettings[axis.key]}
+                          />
+                        {/each}
+                      </div>
+                    </fieldset>
+                  {/each}
+                </div>
               {:else if demo === "section-blend"}
                 <Slider
                   id="blend-width"
@@ -172,7 +210,7 @@
     margin-inline: calc((100% - var(--gallery-width)) / 2);
   }
 
-  .gallery:has(:global(#tilt-angle:focus)) {
+  .gallery:has(.pose-controls:focus-within) {
     --lab-tilt-transition: 0ms;
   }
 
@@ -192,6 +230,32 @@
     align-items: start;
     gap: 16px 24px;
     margin-top: 16px;
+  }
+
+  .pose-controls {
+    display: grid;
+    gap: 12px;
+  }
+
+  .pose-controls fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .pose-controls legend {
+    margin-bottom: 4px;
+    padding: 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 540;
+  }
+
+  .pose-axes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 105px), 1fr));
+    gap: 8px 12px;
   }
 
   .demo-settings :global(.snippet) {

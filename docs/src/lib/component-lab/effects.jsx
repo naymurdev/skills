@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Button, Toggle, ToggleGroup } from '@base-ui/react';
 import { Activity01Icon, PlayIcon, Tick02Icon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
@@ -153,13 +153,55 @@ function RadialFade({ onEffectChange }) {
   );
 }
 
+/**
+ * @param {HTMLElement} stage
+ * @param {HTMLElement} rig
+ * @param {HTMLElement} badge
+ */
+function measurePerspectiveFrame(stage, rig, badge) {
+  const { paddingLeft, paddingRight } = getComputedStyle(stage);
+  /** @param {HTMLElement} element */
+  const layoutBox = (element) => ({
+    left: element.offsetLeft,
+    top: element.offsetTop,
+    width: element.offsetWidth,
+    height: element.offsetHeight,
+  });
+  return {
+    width: stage.clientWidth,
+    height: stage.clientHeight,
+    contentWidth: stage.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight),
+    rig: layoutBox(rig),
+    badge: layoutBox(badge),
+  };
+}
+
 function Perspective({ onEffectChange }) {
   const [tilted, setTilted] = useState(true);
   const [fade, setFade] = useState(true);
+  const [frame, setFrame] = useState(/** @type {ReturnType<typeof measurePerspectiveFrame> | null} */ (null));
+  const stageRef = useRef(/** @type {HTMLDivElement | null} */ (null));
+  const rigRef = useRef(/** @type {HTMLDivElement | null} */ (null));
+  const badgeRef = useRef(/** @type {HTMLDivElement | null} */ (null));
+
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    const rig = rigRef.current;
+    const badge = badgeRef.current;
+    if (!stage || !rig || !badge) return;
+
+    const measure = () => setFrame(measurePerspectiveFrame(stage, rig, badge));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(stage);
+    observer.observe(rig);
+    observer.observe(badge);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
-    onEffectChange({ tilted, fade });
-  }, [tilted, fade, onEffectChange]);
+    onEffectChange({ tilted, fade, frame });
+  }, [tilted, fade, frame, onEffectChange]);
 
   return (
     <div className="effect-example">
@@ -167,10 +209,10 @@ function Perspective({ onEffectChange }) {
         <SwitchLine label="3D tilt" checked={tilted} onCheckedChange={setTilted} />
         <Toggle className="ui-button secondary" pressed={fade} onPressedChange={setFade}>Radial fade</Toggle>
       </div>
-      <div className="effect-stage tilt-stage" data-fade={fade} aria-hidden="true">
-        <div className="tilt-rig" data-active={tilted}>
+      <div ref={stageRef} className="effect-stage tilt-stage" data-fade={fade} aria-hidden="true">
+        <div ref={rigRef} className="tilt-rig" data-active={tilted}>
           <OperationsBoard title="Operations overview" />
-          <div className="tilt-status highlight-edge">
+          <div ref={badgeRef} className="tilt-status highlight-edge">
             <span className="incident-mark"><ShieldCheck size={20} /></span>
             <div><strong>Failover verified</strong><span>All 3 regions responding</span></div>
             <ArrowUpRight size={18} />

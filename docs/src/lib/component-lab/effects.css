@@ -298,7 +298,7 @@
   box-shadow: 0 11px 36px rgb(0 0 0 / 44%);
   transition: transform 520ms var(--ease);
 }
-.tilt-rig[data-active="true"] .tilt-status { transform: translateZ(56px); }
+.tilt-rig[data-active="true"] .tilt-status { transform: translateZ(var(--lab-tilt-badge-depth)); }
 .tilt-status > div { display: grid; gap: 3px; margin-right: 10px; }
 .tilt-status > div > span { color: var(--muted); font-size: 12px; }
 .tilt-status svg { flex: none; stroke-width: 1.7; }
@@ -360,7 +360,6 @@
   .tilt-stage { padding: 20px 14px 42px; }
   .blend-stage { padding: 22px 14px; }
   .tilt-status { right: 14px; bottom: -22px; max-width: calc(100% - 28px); padding: 7px 9px; }
-  .tilt-rig[data-active="true"] .tilt-status { transform: translateZ(32px); }
   .check-log-row { grid-template-columns: 16px minmax(0, 1fr) auto; }
   .check-log-status { display: none; }
   .entrance-stage { min-height: 220px; }
