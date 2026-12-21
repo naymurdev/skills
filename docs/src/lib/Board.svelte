@@ -110,7 +110,8 @@
       e.repeat ||
       e.isComposing ||
       e.altKey ||
-      e.shiftKey
+      e.shiftKey ||
+      e.target.closest?.("[data-lab-preview]")
     )
       return;
     if (dialog.open) {
