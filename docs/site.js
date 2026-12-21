@@ -67,7 +67,7 @@ board.innerHTML = `
     <button class="primary" id="new" aria-keyshortcuts="C">${icon("plus")} New issue <kbd>C</kbd></button>
   </div>
   <div class="stats"><div><b>Cycle progress</b><strong id="percent"></strong><small id="count"></small></div>${graph}</div>
-  <div class="row group"><span>Issues</span><span class="muted" id="total"></span>
+  <div class="row group"><span>Issues</span><span class="muted" id="total"></span><span id="ring" role="img"></span>
     <select class="push" id="filter" aria-label="Filter by status"><option value="">All statuses</option>${options}</select>
   </div>
   <div id="search" hidden><div class="row"><input id="query" type="search" placeholder="Search issues…" aria-label="Search by title or ID"><button id="closeSearch" aria-label="Close search"><kbd>Esc</kbd></button></div></div>
@@ -95,6 +95,15 @@ function render() {
         .includes(query.value.trim().toLowerCase()),
   );
   $("#total").textContent = shown.length;
+  const completed = shown.filter((issue) => issue.status === 2).length;
+  const ring = $("#ring");
+  ring.hidden = !shown.length;
+  ring.title = completed + " of " + shown.length + " visible issues complete";
+  ring.setAttribute("aria-label", ring.title);
+  ring.style.setProperty(
+    "--progress",
+    (100 * completed) / (shown.length || 1) + "%",
+  );
   $("#rows").replaceChildren();
   for (const issue of shown) {
     const row = document.createElement("div");

@@ -31,20 +31,20 @@ const effects = {
     "%",
   ],
   tilt: [
-    "Optional comparison. Perspective can obscure text, so the skill keeps product demos straight on.",
+    "Tilt a static preview to show depth. Keep the angle low enough to read the far edge.",
     "Tilt",
     0,
     35,
     18,
     "°",
   ],
-  blur: [
-    "Optional comparison. This softens the edges with a masked blur. Linear Taste uses a fade instead.",
-    "Edge blur",
+  blend: [
+    "Blend two section backgrounds where the content continues. Set the width to zero to compare a hard boundary.",
+    "Blend width",
     0,
-    12,
-    5,
-    "px",
+    100,
+    60,
+    "%",
   ],
 };
 const art = $(".art"),
@@ -54,7 +54,9 @@ function drawEffect() {
   const v = amount.value;
   $("#strength output").textContent = v + (effects[mode][5] || "");
   art.removeAttribute("style");
-  art.className = "art";
+  art.hidden = mode === "blend";
+  const blend = $(".blendSample");
+  blend.hidden = !art.hidden;
   let css = "transform: none; mask-image: none; filter: none;";
   if (mode === "fade") {
     css =
@@ -68,15 +70,10 @@ function drawEffect() {
       "deg) rotateY(-" +
       v +
       "deg);";
-  } else if (mode === "blur") {
-    art.classList.add("blur");
-    art.style.setProperty("--radius", v + "px");
-    css =
-      ".art { position: relative; }\n.art::after {\n  content: ''; position: absolute; inset: 0;\n  backdrop-filter: blur(" +
-      v +
-      "px);\n  mask-image: radial-gradient(ellipse, transparent 24%, black 80%);\n  pointer-events: none;\n}";
+  } else if (mode === "blend") {
+    css = `background: linear-gradient(to bottom, #08090a ${50 - v / 2}%, #23252a ${50 + v / 2}%);`;
   }
-  if (mode !== "blur") art.style.cssText = css;
+  (mode === "blend" ? blend : art).style.cssText = css;
   snippet("#showcase", css);
 }
 switches("[data-mode]", "mode", (value) => {

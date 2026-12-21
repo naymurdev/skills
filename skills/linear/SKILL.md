@@ -77,6 +77,10 @@ Verify contrast on the actual surface and in every relevant state. Target WCAG A
 
 Use a 2px Light indigo `:focus-visible` outline with a 2px dark gap so it stays distinct even around an indigo button. Use a quiet, muted loading indicator and respect reduced-motion preferences. For empty states, pair Storm Cloud copy with a simple icon where it helps explain the state. Keep chart series muted and use labels alongside any accent that conveys meaning.
 
+### Progress indicators
+
+Use a small progress ring beside a quick filter when people need to compare completion at a glance. Calculate it from the visible set, expose the completed and total counts in its accessible label, and hide the ring for an empty result. Use a labeled line chart for progress over time because a ring only shows the current proportion.
+
 ### Keyboard shortcuts
 
 - **Teach commands where people use them.** Show a compact, right-aligned `<kbd>` inside frequently used app buttons and beside the corresponding menu items. For example, a **Create issue** button might show `⌘↵` on macOS or `Ctrl+Enter` elsewhere while the composer is open. Use the app’s actual bindings. For icon buttons, show the hint on hover and keyboard focus, and keep an accessible name.
@@ -105,10 +109,18 @@ Reverse interrupted transitions from their current value so rapid toggles never 
 
 ## Product showcases
 
-Show the workflow straight on at a readable scale. A task list with an open issue and a working status menu demonstrates what changes when someone acts. Avoid unrelated form controls, perspective tilts and staged reveals because they obscure the feature.
+Show the workflow straight on at a readable scale. A task list with an open issue and a working status menu demonstrates what changes when someone acts. Keep live controls flat and skip staged reveals so people can act immediately.
 
 For a component lab, let people change a relevant property and see the result in the component. Include states that expose real behavior, such as keyboard focus, validation or a pending save. Use a static screenshot only when the goal is illustration.
 
-### Radial fade
+### Radial Fade
 
 Use a radial fade only when a decorative screenshot has a distracting cropped edge. If the useful detail sits at the upper left, apply `mask-image: radial-gradient(ellipse 80% 70% at 0% 0%, black 40%, transparent 145%);` to the image alone. This lets the far edge recede into the canvas. If a label, control or focus ring would fade at any width, remove the mask. For interactive previews and ordinary section boundaries, use a clean edge or a 1px divider.
+
+### 3D Perspective
+
+Use a shallow tilt on a static product illustration when depth helps separate layers. Start with `transform: perspective(900px) rotateX(12deg) rotateY(-12deg);` on the media alone. Flatten it if the far edge becomes difficult to read or the preview is interactive. Keep headings and actions outside the transform.
+
+### Section Blend
+
+Blend adjacent backgrounds when a single story continues across two sections. Use a transition strip between them with `background: linear-gradient(to bottom, #08090a 20%, #23252a 80%);` and match the endpoints to the actual surfaces. Keep text clear of the transition. For distinct tasks, a hairline gives a clearer boundary.

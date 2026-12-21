@@ -570,3 +570,12 @@ dialog select {
 .install code span {
   white-space: nowrap;
 }
+
+#ring {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 50%;
+  background: conic-gradient(#a5afff var(--progress), #454750 0);
+  mask-image: radial-gradient(closest-side, transparent 58%, black 64%);
+}

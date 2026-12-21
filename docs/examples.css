@@ -56,13 +56,19 @@ h2 {
   width: min(100%, 410px);
   position: relative;
 }
-.blur:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  backdrop-filter: blur(var(--radius));
-  mask-image: radial-gradient(ellipse, transparent 24%, black 80%);
-  pointer-events: none;
+.blendSample:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  padding: 36px 10%;
+  min-height: 310px;
+  font-weight: 590;
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+.stage:has(.blendSample:not([hidden])) {
+  padding: 0;
 }
 .sample {
   background: #0f1011;
