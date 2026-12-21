@@ -32,13 +32,11 @@
   cursor: grab;
 }
 
-.grid-slider .slider-input:active,
-.grid-slider[data-dragging] .slider-input {
+.grid-slider .slider-input:active {
   cursor: grabbing;
 }
 
-.grid-slider .slider-input:disabled,
-.grid-slider[data-disabled] .slider-input {
+.grid-slider .slider-input:disabled {
   cursor: default;
 }
 
@@ -62,11 +60,6 @@
   width: var(--slider-thumb-width);
   height: var(--slider-height);
   border: 0;
-}
-
-.grid-slider .slider-thumb {
-  width: var(--slider-thumb-width);
-  height: var(--slider-height);
 }
 
 .grid-slider .slider-track {

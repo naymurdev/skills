@@ -178,9 +178,13 @@ kbd { display: inline-grid; place-items: center; min-width: 20px; height: 21px; 
 .ui-radio[data-checked] { border-color: var(--light); }
 .ui-radio-indicator { width: 7px; height: 7px; border-radius: 100%; background: var(--light); }
 
+.ui-slider { display: flex; align-items: center; min-height: 23px; cursor: pointer; }
 .ui-track { position: relative; height: 5px; width: 100%; border-radius: 10px; background: var(--divider); }
 .ui-track-fill { height: 100%; border-radius: inherit; background: var(--light); transition: width 160ms var(--ease); }
+.ui-slider .ui-track-fill { transition: none; }
 .ui-track-fill.accent-fill { background: var(--accent); }
+.ui-slider-thumb { width: 14px; height: 14px; border: 2px solid var(--canvas); border-radius: 100%; background: var(--text); box-shadow: 0 0 0 1px var(--field-edge); }
+.ui-slider-thumb:focus-within { outline: 2px solid var(--light); outline-offset: 2px; }
 .ui-separator { height: 1px; width: 100%; background: var(--divider); }
 .ui-separator.vertical { width: 1px; height: 22px; margin: 0 2px; flex: none; }
 

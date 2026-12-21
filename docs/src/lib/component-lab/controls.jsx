@@ -206,22 +206,16 @@ function AutocompleteDemo({ id }) {
 
 function SliderDemo() {
   const [value, setValue] = useState(62);
-  /** @type {import('react').CSSProperties & { '--slider-fraction': number }} */
-  const style = { '--slider-fraction': value / 100 };
   return (
-    <Slider.Root
-      className="grid-slider"
-      value={value}
-      onValueChange={setValue}
-      thumbAlignment="edge-client-only"
-      style={style}
-    >
-      <span id="alert-threshold">Alert threshold</span>
-      <output className="slider-value" aria-hidden="true">: {value}%</output>
-      <Slider.Control className="slider-input">
-        <Slider.Track className="slider-track">
-          <Slider.Indicator className="slider-fill" style={{ width: 'var(--slider-fill-width)' }} />
-          <Slider.Thumb className="slider-thumb" aria-labelledby="alert-threshold" aria-valuetext={`${value}%`} />
+    <Slider.Root className="ui-stack" value={value} onValueChange={setValue}>
+      <div className="ui-spread">
+        <span id="alert-threshold">Alert threshold</span>
+        <output className="tabular-nums" aria-hidden="true">{value}%</output>
+      </div>
+      <Slider.Control className="ui-slider">
+        <Slider.Track className="ui-track">
+          <Slider.Indicator className="ui-track-fill" />
+          <Slider.Thumb className="ui-slider-thumb" aria-labelledby="alert-threshold" aria-valuetext={`${value}%`} />
         </Slider.Track>
       </Slider.Control>
     </Slider.Root>
